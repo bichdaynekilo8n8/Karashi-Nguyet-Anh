@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080e1e">
-<title>Karashi — Nguyệt Ảnh</title>
+<title>Karashi — Nguyệt Ảnh 2.0 · Jiko Vortex</title>
 <meta name="description" content="Game hành động ninja 2D trên trình duyệt. Hóa thân thành Karashi, vượt Rừng Trúc và đánh thức bí mật của Đỉnh Nguyệt.">
 <link rel="icon" type="image/svg+xml" href="moon.svg">
 <link rel="stylesheet" href="app.css">
@@ -21,15 +21,16 @@
     <h1>Nguyệt<br><span>Ảnh</span><em aria-hidden="true">影</em></h1>
     <div class="actions">
       <button class="primary" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3L21 12L6 21Z"/></svg><span id="goText">Bắt đầu</span></button>
-      <button id="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Chọn màn</button>
-      <button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 6v15"/></svg>Cách chơi</button>
+      <button id="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Hành trình</button>
+      <button id="camp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 6v15"/></svg>Nhân vật</button>
+      <button id="slots">Hồ sơ</button><button id="settings">Cài đặt</button>
     </div>
   </div>
-  <div class="homeFoot"><div class="record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7q0 5-5 5t-5-5zM7 5H3q0 6 5 6M17 5h4q0 6-5 6M12 15v5M7 21h10"/></svg><span>Kỷ lục</span> <strong id="high">0</strong></div><span id="saveText">Tự lưu trên thiết bị này</span></div>
+  <div class="homeFoot"><div class="record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7q0 5-5 5t-5-5zM7 5H3q0 6 5 6M17 5h4q0 6-5 6M12 15v5M7 21h10"/></svg><span>Kỷ lục</span> <strong id="high">0</strong></div><button id="credits">Sản xuất bởi Jiko Vortex<br>© 2026 Jiko Vortex. All rights reserved.</button><span id="saveText">Tự lưu trên thiết bị này</span></div>
 </section>
 <canvas id="leaves" aria-hidden="true"></canvas>
 <header>
-  <div id="crest"><img src="moon.svg" alt=""><span>Nguyệt Ảnh</span></div>
+  <div id="crest"><img src="moon.svg" alt=""><span>Nguyệt Ảnh · 2.0</span></div>
   <div id="tools">
    <button id="sound" title="Tắt âm thanh" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg></button>
    <button id="full" title="Toàn màn hình" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
@@ -38,20 +39,21 @@
 </header>
 <section id="hud" hidden aria-label="Tình trạng trận đấu">
   <div class="life">
-    <div class="barName"><b>Karashi</b><span id="hp">100 / 100</span></div>
+    <div class="barName"><b id="heroTitle">Karashi</b><span id="hp">100 / 100</span></div>
     <div class="meter"><div id="health"></div></div>
     <div class="meter power"><div id="charge"></div></div>
-    <div class="sub"><span id="energy">Nội lực: 0%</span><span id="cool">Lướt sẵn sàng</span></div>
+    <div class="meters"><i id="chakra"></i><i id="stamina"></i></div><div class="sub"><span id="energy">Nội lực: 0%</span><span id="cool">Lướt sẵn sàng</span></div>
   </div>
   <div class="center"><div class="small" id="area">Rừng Trúc</div><div id="wave">Đợt 1 / 2</div></div>
   <div class="points"><span id="score">0</span> <small>điểm</small></div>
   <div id="boss" hidden><div class="barName"><b>Quỷ Trăng</b><span id="phase">Pha 1</span></div><div class="meter"><div id="bossbar"></div></div></div>
-  <div id="combo" hidden></div>
+  <div id="itemHint"></div><div id="objective"></div><div id="combo" hidden></div>
 </section>
 <div id="toast" role="status" hidden></div>
-<div id="keyHints" hidden><span><kbd>A</kbd> <kbd>D</kbd> Di chuyển</span><span><kbd>W</kbd> Nhảy</span><span><kbd>J</kbd> Đánh</span><span><kbd>K</kbd> Lướt</span><span><kbd>L</kbd> Tuyệt kỹ</span><span><kbd>Esc</kbd> Tạm dừng</span></div>
+<div id="skills" hidden><button data-input="spell0" id="skill0"></button><button data-input="spell1" id="skill1"></button><button data-input="spell2" id="skill2"></button><button data-input="spell3" id="skill3"></button></div>
+<div id="keyHints" hidden>A D · Di chuyển　 W · Nhảy　 Chuột trái / phải · Đánh / Đỡ　 H · Đòn nặng　 Space · Lướt　 T · Tuyệt kỹ　 Esc · Dừng</div>
 <div id="touch" hidden>
- <div id="pad">
+ <div id="pad"><button data-input="guard" id="guard">Đỡ</button><button data-input="heavy" id="heavy">Nặng</button>
   <button data-input="left" aria-label="Sang trái"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17 3L5 12l12 9z"/></svg></button>
   <button data-input="right" aria-label="Sang phải"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 3l12 9-12 9z"/></svg></button>
  </div>
@@ -66,6 +68,12 @@
  <div class="inside"><div class="eyebrow" id="eyebrow"></div><h2 id="heading"></h2><div id="details"></div><div id="buttons"></div></div>
 </dialog>
 </main>
+<script src="config.js"></script>
+<script src="world.js"></script>
+<script src="storage.js"></script>
+<script src="cloud.js"></script>
+<script src="input.js"></script>
+<script src="audio.js"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>

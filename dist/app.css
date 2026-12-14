@@ -159,3 +159,64 @@ h1{font-size:min(7.8vw,14vh);margin:.06em 0 .1em}
  #toast{top:18%;max-width:58vw}
  #touch #moves,#touch #pad{bottom:max(1.5vh,env(safe-area-inset-bottom),5px)}
 }
+/* Nguyệt Ảnh 2.0 */
+:root{--glow:#a7e7ff}
+.veil{background:linear-gradient(94deg,#050719fa,#13112cb5 32%,#15163f12 69%,#29134622)}
+.hero{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translateY(.7%) scale(1.012)}}
+button.primary{background:linear-gradient(102deg,#49349d,#724dca 54%,#4455ab);border-color:#bea8ff;box-shadow:0 6px 25px #24144990,inset 0 0 18px #d5cdff25}
+button.primary:not(:disabled):hover{background:#6952cc}
+.brand i{background:#c2a9ff}.brand{color:#ded4ff}
+.actions button{background-color:#090d26dc;border-radius:.55rem}
+.homeFoot{gap:.4rem}
+#credits{pointer-events:auto;min-height:0;background:transparent;border:0;color:#ddd9f7;font-size:clamp(10px,1vw,14px);line-height:1.5;font-weight:500;padding:.15rem;letter-spacing:.025em}
+#credits:hover{color:#fff;text-decoration:underline}
+#options label{display:flex;align-items:center;justify-content:space-between;padding:.45rem;border-bottom:1px solid #cbeaff25}
+input,select{background:#101733;color:white;border:1px solid #66649a;padding:.42rem;border-radius:.45rem;font:inherit;max-width:100%;accent-color:#ae8bfb}
+#email,#pass{width:100%;margin-bottom:.6rem}
+#panel{overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+.modes{flex-wrap:wrap}
+.meters{background:#090d20aa;border-radius:6px;overflow:hidden}
+.meters i{display:block;height:5px;transition:width .12s}
+#chakra{background:linear-gradient(90deg,#5557d3,#c3b8ff)}
+#stamina{background:linear-gradient(90deg,#2b987e,#9df8cb);margin-top:2px}
+#objective{position:absolute;left:var(--gutter);top:calc(3vh + 7.2rem);color:#c8dcff;font-size:.85rem}
+#skills{position:absolute;display:flex;bottom:9%;left:50%;transform:translateX(-50%);gap:.5rem;touch-action:none}
+#skills button{min-width:8.3rem;padding:.4rem .65rem;border:1px solid currentColor;border-radius:.6rem;background:linear-gradient(135deg,#131b3eee,#070e22ee);font-size:.85rem;min-height:2.65rem;touch-action:none}
+#skill0{color:#7ffaff}#skill1{color:#ffaf72}#skill2{color:#86ffbd}#skill3{color:#cea5ff}
+#skills button.dim{color:#a2a0b3;border-color:#54536d}
+#keyHints{bottom:2.7%;font-size:clamp(11px,1.1vw,15px);padding:0 1rem;text-align:center}
+#guard,#heavy{position:absolute;bottom:calc(var(--b) + .55rem)}
+#heavy{left:calc(var(--b) + .6rem)}
+@media(pointer:coarse),(max-width:820px){
+ #skills{bottom:2%;gap:3px;width:min(40vw,22rem);display:grid;grid-template-columns:1fr 1fr}
+ #skills button{font-size:clamp(10px,1.6vw,14px);min-width:0;min-height:2.2rem;padding:2px}
+}
+@media(max-width:650px){
+ .record{display:none}#saveText{font-size:.68rem;text-align:right;max-width:37%}
+ #objective{top:calc(3vh + 9rem);font-size:12px}
+ #hud .center{top:calc(3vh + 6rem)}
+}
+@media(max-aspect-ratio:6/7){
+ #skills{width:95vw;bottom:23%;grid-template-columns:repeat(4,1fr)}
+ #skills button{font-size:11px}
+ #touch{--b:min(14vw,7.5vh)}
+ h1{font-size:min(13vw,8vh)}
+ .actions button{min-height:2.3rem}
+ .intro{bottom:11%}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .intro{top:47%}h1{font-size:min(8vw,12vh)}
+ .actions button,.actions #go{min-height:clamp(28px,8.6vh,46px);padding:3px 6px}
+ .actions{gap:4px}
+ #credits{font-size:10px;line-height:1.25}
+ #objective{top:5.6rem;font-size:11px}
+ #skills{bottom:2%}#keyHints{display:none}
+ .meters i{height:3px}
+}
+@media(max-width:700px) and (orientation:landscape){#touch{--b:7vw}#skills{width:34vw}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+html.calm .hero{animation:none}
+#itemHint{position:absolute;left:50%;transform:translateX(-50%);bottom:19%;color:#ffc992;font-size:.9rem;font-weight:bold}
+#details input[type=search]{width:100%}
+@media(max-width:850px){#itemHint{top:37%;bottom:auto}}
